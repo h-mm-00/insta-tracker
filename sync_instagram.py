@@ -1,20 +1,19 @@
 import os
 import json
-import re
 from datetime import datetime, timezone, timedelta
 from apify_client import ApifyClient
 import firebase_admin
 from firebase_admin import credentials, firestore
 
-# 1. 수집할 계정 목록 (원하는 플랫폼을 여기에 계속 추가 가능)
+# 1. 수집할 계정 목록 (코드는 반드시 소문자로 통일)
 ACCOUNTS = {
     "genie_music": "genie",
     "melon_music": "melon",
-    "flo_official": "Flo",
+    "flo_official": "flo",
 }
 
-# Firebase 초기화
-firebase_cred_json = os.environ.get("FIREBASE_CREDENTIALS")
+# Firebase 초기화 (daily_sync.yml의 시크릿 변수명과 일치시킴)
+firebase_cred_json = os.environ.get("FIREBASE_CREDENTIALS_JSON")
 cred_dict = json.loads(firebase_cred_json)
 cred = credentials.Certificate(cred_dict)
 if not firebase_admin._apps:
