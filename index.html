@@ -24,7 +24,8 @@
   --genie-bg: #e5effd;
   --melon: #0aa849;
   --melon-bg: #e1f7e9;
-  --warn: #d9381e;
+  --flo: #3f3fff;
+  --flo-bg: #ececff;
   --font-body: 'IBM Plex Sans KR', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 }
@@ -40,68 +41,37 @@
     --genie-bg: #132749;
     --melon: #40d67c;
     --melon-bg: #0f331e;
-    --warn: #ff765b;
+    --flo: #8585ff;
+    --flo-bg: #1c1c4d;
     color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.55;
-  margin: 0;
-}
-.wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 32px 20px 64px;
-}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 
-/* Header */
-.head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-}
+.head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
 .lede { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; }
 .handles { display: flex; gap: 14px; font-family: var(--font-mono); font-size: 13px; }
 .handles a { border-bottom: 1px solid currentColor; }
-.handles .g { color: var(--genie); }
-.handles .m { color: var(--melon); }
 
-/* Toolbar */
 .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 24px; }
 .seg { display: inline-flex; background: var(--soft); border-radius: 8px; padding: 3px; gap: 2px; }
-.seg button {
-  border: 0; background: transparent; padding: 6px 14px; border-radius: 6px; cursor: pointer; color: var(--muted); font-weight: 500; font-size: 13px;
-}
+.seg button { border: 0; background: transparent; padding: 6px 14px; border-radius: 6px; cursor: pointer; color: var(--muted); font-weight: 500; font-size: 13px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); font-weight: 600; }
 .spacer { flex: 1 1 auto; }
-.ghost {
-  border: 1px solid var(--line); background: var(--surface); padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500;
-}
+.ghost { border: 1px solid var(--line); background: var(--surface); padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; }
 .ghost:hover { border-color: var(--muted); }
 
-/* Layout Grid */
 .layout { display: flex; flex-direction: column; gap: 24px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
 h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
 
-/* Summary Cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
 .card { display: flex; flex-direction: column; gap: 16px; }
-.card.genie { --theme: var(--genie); --theme-bg: var(--genie-bg); }
-.card.melon { --theme: var(--melon); --theme-bg: var(--melon-bg); }
 .card-top { display: flex; justify-content: space-between; align-items: baseline; }
 .card-name { font-size: 17px; font-weight: 600; }
 .total { font-family: var(--font-mono); font-size: 32px; font-weight: 600; }
@@ -114,45 +84,36 @@ h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
 .bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; }
 .bar-meta .ct { font-family: var(--font-mono); font-weight: 500; }
 .track { height: 6px; border-radius: 3px; background: var(--soft); overflow: hidden; }
-.fill { height: 100%; border-radius: 3px; background: var(--theme); }
+.fill { height: 100%; border-radius: 3px; }
 
-/* Calendar */
 .cal-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .cal-title { font-size: 17px; font-weight: 600; flex: 1 1 auto; }
 .cal-title small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; font-family: var(--font-mono); }
 .cal-wk, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .cal-wk { text-align: center; font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
-.cc {
-  display: flex; flex-direction: column; gap: 4px; min-height: 108px; padding: 8px;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; text-align: left;
-}
+.cc { display: flex; flex-direction: column; gap: 4px; min-height: 108px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; text-align: left; }
 .cc.out { border-color: transparent; background: transparent; cursor: default; }
 .cc.sel { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .dn { font-family: var(--font-mono); font-size: 12px; font-weight: 500; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 .cc.today .dn { background: var(--ink); color: var(--bg); }
 .evs { display: flex; flex-direction: column; gap: 3px; }
-.ev {
-  font-size: 11px; padding: 2px 6px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  background: var(--soft); color: var(--ink); font-weight: 500;
-}
+.ev { font-size: 11px; padding: 2px 6px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .more { font-size: 11px; color: var(--muted); padding-left: 4px; }
 
-/* Log List */
 .log-panel { margin-top: 8px; }
 .log-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
 .rows { list-style: none; margin: 0; padding: 0; }
-.row {
-  display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--soft); align-items: flex-start;
-}
+.row { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--soft); align-items: flex-start; }
 .row:last-child { border-bottom: 0; }
 .chip { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; flex: none; }
 .chip.genie { background: var(--genie-bg); color: var(--genie); }
 .chip.melon { background: var(--melon-bg); color: var(--melon); }
+.chip.flo { background: var(--flo-bg); color: var(--flo); }
 .rmain { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .rtop { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .kind { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
 .kind.reel { border-color: var(--ink); color: var(--ink); }
-.ser-tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--soft); }
+.ser-tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
 .art { font-size: 13.5px; font-weight: 600; }
 .memo { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 .ract { flex: none; font-size: 13px; }
@@ -167,12 +128,9 @@ h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
   <header class="head">
     <div>
       <h1>인스타 게시물 트래커</h1>
-      <p class="lede">지니뮤직과 멜론의 공식 인스타그램 피드 및 릴스 시리즈 자동 아카이브</p>
+      <p class="lede">플랫폼별 공식 인스타그램 피드 및 릴스 시리즈 실시간 분류 아카이브</p>
     </div>
-    <div class="handles">
-      <a class="g" href="https://www.instagram.com/genie_music/" target="_blank" rel="noopener">@genie_music</a>
-      <a class="m" href="https://www.instagram.com/melon_music/" target="_blank" rel="noopener">@melon_music</a>
-    </div>
+    <div class="handles" id="header-handles"></div>
   </header>
 
   <div class="toolbar">
@@ -180,11 +138,7 @@ h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
       <button type="button" data-v="cal" aria-pressed="true">달력 보기</button>
       <button type="button" data-v="list" aria-pressed="false">목록 전체보기</button>
     </div>
-    <div class="seg" id="seg-acct" role="group">
-      <button type="button" data-v="all" aria-pressed="true">전체</button>
-      <button type="button" data-v="genie" aria-pressed="false">지니뮤직</button>
-      <button type="button" data-v="melon" aria-pressed="false">멜론</button>
-    </div>
+    <div class="seg" id="seg-acct" role="group"></div>
     <div class="seg" id="seg-period" role="group" hidden>
       <button type="button" data-v="7" aria-pressed="false">7일</button>
       <button type="button" data-v="30" aria-pressed="true">30일</button>
@@ -195,10 +149,7 @@ h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
   </div>
 
   <main class="layout">
-    <!-- 시리즈별 집계 요약 카드 (MMA 제외) -->
     <section class="cards" id="cards"></section>
-
-    <!-- 달력 및 게시물 리스트 패널 -->
     <section class="panel log-panel">
       <div id="cal"></div>
       <div class="log-head">
@@ -212,7 +163,7 @@ h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
 
 <script>
 // ========================================================
-// 1. Firebase 설정 (반드시 본인의 실제 Firebase Config 값으로 교체하세요)
+// 1. Firebase 설정 (본인의 실제 Firebase Config 입력)
 // ========================================================
 var firebaseConfig = {
   apiKey: "AIzaSyBIi2WfYMEGSyNbUEhhwjIK5ffw3A5sOA0",
@@ -225,78 +176,161 @@ var firebaseConfig = {
 };
 
 // ========================================================
-// 2. 우선순위 맵 & 컬러 정의 (막대그래프/달력에서 MMA 제외)
+// 2. 플랫폼 및 시리즈 설정 (Flo 포함)
 // ========================================================
+var PLATFORMS = {
+  genie: { name: '지니뮤직', short: '지니', handle: 'genie_music', color: '#1062de' },
+  melon: { name: '멜론', short: '멜론', handle: 'melon_music', color: '#0aa849' },
+  flo:   { name: '플로(FLO)', short: '플로', handle: 'flo_official', color: '#3f3fff' }
+};
+
 var PRIORITY_ORDER = [
-  '오프라인',
-  '지니인사이드(옥외광고)',
-  '지니인사이드, 옥외광고',
-  '스포트라이트',
-  '하이라이징',
-  '지니인사이드',
-  '뮤직웨이브',
-  '스트림파티',
-  '러닝',
-  'Data Lab',
-  'datalab',
-  'Global k-chart',
-  'Global-K Chart',
-  '아뭘듣',
-  'MMA',
-  '기타'
+  '오프라인', '지니인사이드, 옥외광고', '스포트라이트', '하이라이징',
+  '지니인사이드', '뮤직웨이브', '스트림파티', '러닝', 'Data Lab',
+  'Global-K Chart', '아뭘듣', 'MMA', '기타'
 ];
 
-function getSeriesPriority(seriesName) {
-  var s = (seriesName || '기타').trim();
-  for (var i = 0; i < PRIORITY_ORDER.length; i++) {
-    if (PRIORITY_ORDER[i].toLowerCase() === s.toLowerCase()) {
-      return i;
+var SERIES_MAP = {
+  melon: [
+    { name: '스포트라이트', bg: '#09cc1d', color: '#ffffff' },
+    { name: '하이라이징', bg: '#a0fb64', color: '#166534' },
+    { name: '뮤직웨이브', bg: '#facd5a', color: '#78350f' },
+    { name: 'Data Lab', bg: '#fb92e9', color: '#831843' },
+    { name: 'Global-K Chart', bg: '#feecae', color: '#713f12' },
+    { name: '아뭘듣', bg: '#b3813b', color: '#ffffff' },
+    { name: '오프라인', bg: '#ed5858', color: '#ffffff' },
+    { name: '기타', bg: '#f1f5f9', color: '#475569' }
+  ],
+  genie: [
+    { name: '스트림파티', bg: '#94edf8', color: '#0e7490' },
+    { name: '지니인사이드', bg: '#4e87f7', color: '#ffffff' },
+    { name: '지니인사이드, 옥외광고', bg: '#2812b4', color: '#ffffff' },
+    { name: '지니에 왔지니', bg: '#c28fef', color: '#4a044e' },
+    { name: '러닝', bg: '#fdce8f', color: '#9a3412' },
+    { name: '기타', bg: '#f1f5f9', color: '#475569' }
+  ],
+  flo: [
+    { name: '기타', bg: '#f1f5f9', color: '#475569' }
+  ]
+};
+
+// ========================================================
+// 3. 실시간 클라이언트 분류 엔진 + 구버전 데이터 호환
+// ========================================================
+function normalizeText(text) {
+  if (!text) return "";
+  return text.normalize('NFKD').normalize('NFC').toLowerCase();
+}
+
+function classifySeries(acct, rawText) {
+  var norm = normalizeText(rawText);
+  var noSpace = norm.replace(/\s+/g, '');
+
+  if (acct === 'genie') {
+    if (noSpace.includes('스트림파티') || noSpace.includes('streamparty')) return '스트림파티';
+    if (norm.includes('inside') || norm.includes('인사이드')) {
+      return norm.includes('만나보세요') ? '지니인사이드, 옥외광고' : '지니인사이드';
     }
+    if (rawText.includes('#지니에_왔지니') || noSpace.includes('지니에왔지니')) return '지니에 왔지니';
+    if (rawText.includes('#러닝') || norm.includes('뮤직런')) return '러닝';
+    return '기타';
+  }
+
+  if (acct === 'melon') {
+    if (norm.includes('#mma') || noSpace.includes('mma2026')) return 'MMA';
+    if (norm.includes('스포트라이트') || norm.includes('spotlight')) return '스포트라이트';
+    if (norm.includes('하이라이징') || norm.includes('hi-rising')) return '하이라이징';
+    if (noSpace.includes('datalab')) return 'Data Lab';
+    if (norm.includes('global-k') || noSpace.includes('globalkchart')) return 'Global-K Chart';
+    if (norm.includes('뮤직웨이브') || noSpace.includes('musicwave')) return '뮤직웨이브';
+    if (norm.includes('아뭘듣')) return '아뭘듣';
+    if (noSpace.includes('stage99') || norm.includes('the sound')) return '오프라인';
+    return '기타';
+  }
+
+  // FLO 분류 규칙은 추후 시리즈 확정 시 여기에 추가
+  if (acct === 'flo') {
+    return '기타';
+  }
+
+  return '기타';
+}
+
+function extractArtist(rawText) {
+  if (!rawText) return "";
+  var normText = rawText.normalize('NFKD').normalize('NFC');
+  var ignoreTerms = new Set([
+    'single', 'album', 'mini album', 'ep', '정규', '싱글', '미니앨범', 'ost',
+    '신보', '컴백', '발매', '이벤트', '독점', '안내', '공지', '지니뮤직', '멜론',
+    'geniemusic', 'melon', '릴스', '음악추천', 'kpop', '플리', '스트림파티',
+    '지니인사이드', '스포트라이트', '하이라이징', '뮤직웨이브', '아뭘듣',
+    'datalab', 'mma', 'mma2026', 'inside', 'only', 'with', 'flo', '플로'
+  ]);
+
+  // 1. 첫머리 해시태그 (#RESCENE 의 4번째 미니 앨범...)
+  var mHead = normText.match(/^\s*#([A-Za-z0-9가-힣_]+)/);
+  if (mHead && !ignoreTerms.has(mHead[1].toLowerCase())) return mHead[1];
+
+  // 2. "~의 (숫자/새/첫/독점) 앨범" 패턴
+  var mPoss = normText.match(/#?([A-Za-z0-9가-힣\s&_]+?)\s*의\s+(?:the|새|첫|신곡|신보|\d|독점|미니|정규)/i);
+  if (mPoss) {
+    var cand = mPoss[1].trim();
+    if (cand.length <= 30 && !ignoreTerms.has(cand.toLowerCase())) return cand;
+  }
+
+  // 3. "with 아티스트" 패턴
+  var mWith = normText.match(/\bwith\s+([A-Za-z0-9가-힣]+)/i);
+  if (mWith && !ignoreTerms.has(mWith[1].toLowerCase())) return mWith[1];
+
+  // 4. 해시태그 탐색
+  var tags = normText.matchAll(/#([가-힣a-zA-Z0-9_]+)/g);
+  for (var match of tags) {
+    var tag = match[1];
+    var tLow = tag.toLowerCase();
+    if (tLow.startsWith('inside_')) return tag.slice(7);
+    if (!ignoreTerms.has(tLow) && !tLow.includes('inside') && !tLow.includes('genie') && !tLow.includes('melon') && !tLow.includes('flo')) {
+      return tag;
+    }
+  }
+
+  return "";
+}
+
+function hydratePost(docData) {
+  var acct = (docData.account || '').toLowerCase(); // "Flo" 등 대소문자 정규화
+  var hasRaw = Boolean(docData.rawText);
+  var raw = docData.rawText || docData.memo || "";
+
+  // 11/20 이후 rawText가 있는 신버전 데이터는 실시간 분류, 11/19 이전 구버전은 기존 필드 유지
+  var series = hasRaw ? classifySeries(acct, raw) : (docData.series || '기타');
+  var artist = hasRaw ? extractArtist(raw) : (docData.artist || '');
+  var memo = hasRaw ? raw.replace(/\s+/g, ' ').trim().slice(0, 140) : (docData.memo || '');
+
+  return Object.assign({}, docData, {
+    account: acct,
+    series: series,
+    artist: artist,
+    memo: memo
+  });
+}
+
+// ========================================================
+// 4. UI 렌더링 로직
+// ========================================================
+function getSeriesPriority(seriesName) {
+  var s = (seriesName || '기타').trim().toLowerCase();
+  for (var i = 0; i < PRIORITY_ORDER.length; i++) {
+    if (PRIORITY_ORDER[i].toLowerCase() === s) return i;
   }
   return 999;
 }
 
-// 상단 카드와 달력에서 표시할 공식 시리즈 목록 (MMA 제외)
-var SERIES_MAP = {
-  melon: [
-    { name: '스포트라이트', bg: '#09cc1d', color: '#0a7f16' },/*초록*/
-    { name: '하이라이징', bg: '#09cc1d', color: '#0a7f16' },/*초록*/
-    { name: '뮤직웨이브', bg: '#a0fb64', color: '#5dcc14' },/*연두*/
-    { name: 'Data Lab', bg: '#a0fb64', color: '#5dcc14' },/*연두*/
-    { name: 'Global-K Chart', bg: '#8ce395', color: '#346b3a' },/*연초록*/
-    { name: '아뭘듣', bg: '#8ce395', color: '#346b3a' },/*연초록*/
-    { name: '오프라인', bg: '#1c5222', color: '#ffffff' },/*진초록*/
-    { name: '기타', bg: '#f1f5f9', color: '#475569' }/*회색*/
-  ],
-  genie: [
-    { name: '스트림파티', bg: '#94edf8', color: '#006680' },/*하늘*/
-    { name: '지니인사이드', bg: '#41d9ff', color: '#006680' },/*하늘*/
-    { name: '지니인사이드, 옥외광고', bg: '#00cbff', color: '#006680' },/*진하늘*/
-    { name: '지니에 왔지니', bg: '#ddfbff', color: '#537073' },/*연하늘*/
-    { name: '러닝', bg: '#c5e2e9', color: '#58737a' },/*연하늘+회색*/
-    { name: '기타', bg: '#f1f5f9', color: '#475569' }/*회색*/
-  ]
-};
-
-var EXTRA_SERIES_STYLE = {
-  'mma': { bg: '#fbcfe8', color: '#9d174d' }
-};
-
 (function () {
-  var ACC = {
-    genie: { name: '지니뮤직', short: '지니' },
-    melon: { name: '멜론', short: '멜론' }
-  };
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var state = {
-    posts: [],
-    acct: 'all',
-    period: '30',
-    view: 'cal',
-    cy: new Date().getFullYear(),
-    cm: new Date().getMonth(),
-    selDay: ymd(new Date()),
-    loaded: false
+    posts: [], acct: 'all', period: '30', view: 'cal',
+    cy: new Date().getFullYear(), cm: new Date().getMonth(),
+    selDay: ymd(new Date()), loaded: false
   };
 
   function $(id) { return document.getElementById(id); }
@@ -309,18 +343,32 @@ var EXTRA_SERIES_STYLE = {
     });
   }
 
+  function initPlatformUI() {
+    var keys = Object.keys(PLATFORMS);
+    $('header-handles').innerHTML = keys.map(function(k) {
+      var p = PLATFORMS[k];
+      return '<a style="color:' + p.color + '" href="https://www.instagram.com/' + p.handle + '/" target="_blank" rel="noopener">@' + p.handle + '</a>';
+    }).join('');
+
+    var btns = '<button type="button" data-v="all" aria-pressed="true">전체</button>' +
+      keys.map(function(k) {
+        return '<button type="button" data-v="' + k + '" aria-pressed="false">' + PLATFORMS[k].name + '</button>';
+      }).join('');
+    $('seg-acct').innerHTML = btns;
+  }
+
   function getSeriesStyle(acct, seriesName) {
-    var s = (seriesName || '').trim();
-    if (s.toLowerCase() === 'mma') return EXTRA_SERIES_STYLE['mma'];
+    var s = (seriesName || '').trim().toLowerCase();
+    if (s === 'mma') return { bg: '#fbcfe8', color: '#9d174d' };
     var list = SERIES_MAP[acct] || [];
     for (var i = 0; i < list.length; i++) {
-      if (list[i].name.toLowerCase() === s.toLowerCase()) return list[i];
+      if (list[i].name.toLowerCase() === s) return list[i];
     }
     return { bg: '#f1f5f9', color: '#475569' };
   }
 
   function visibleAccts() {
-    return state.acct === 'all' ? ['genie', 'melon'] : [state.acct];
+    return state.acct === 'all' ? Object.keys(PLATFORMS) : [state.acct];
   }
 
   function inDateRange(d) {
@@ -350,42 +398,32 @@ var EXTRA_SERIES_STYLE = {
   function renderCards() {
     var html = '';
     visibleAccts().forEach(function (acct) {
+      var info = PLATFORMS[acct];
+      if (!info) return;
       var acctPosts = state.posts.filter(function (p) {
-        var s = (p.series || '').trim().toLowerCase();
-        return p.account === acct && inDateRange(p.date) && s !== 'mma';
+        return p.account === acct && inDateRange(p.date) && (p.series || '').toLowerCase() !== 'mma';
       });
       var feedCount = acctPosts.filter(function (p) { return p.kind === 'feed'; }).length;
       var reelCount = acctPosts.filter(function (p) { return p.kind === 'reel'; }).length;
 
       var counts = {};
-      acctPosts.forEach(function (p) {
-        var s = p.series || '기타';
-        counts[s] = (counts[s] || 0) + 1;
-      });
+      acctPosts.forEach(function (p) { counts[p.series || '기타'] = (counts[p.series || '기타'] || 0) + 1; });
 
-      var seriesList = (SERIES_MAP[acct] || []).slice().sort(function(a, b){
+      var seriesList = (SERIES_MAP[acct] || [{ name: '기타', bg: '#f1f5f9', color: '#475569' }]).slice().sort(function(a, b){
         return getSeriesPriority(a.name) - getSeriesPriority(b.name);
       });
       var max = 1;
-      seriesList.forEach(function (s) {
-        if ((counts[s.name] || 0) > max) max = counts[s.name];
-      });
+      seriesList.forEach(function (s) { if ((counts[s.name] || 0) > max) max = counts[s.name]; });
 
       var bars = seriesList.map(function (s) {
         var c = counts[s.name] || 0;
-        return '<li class="bar-row">' +
-          '<div class="bar-meta"><span style="font-weight:500;">' + esc(s.name) + '</span><span class="ct">' + c + '</span></div>' +
-          '<div class="track"><div class="fill" style="width:' + (c / max * 100) + '%;background:' + s.bg + '"></div></div>' +
-        '</li>';
+        return '<li class="bar-row"><div class="bar-meta"><span style="font-weight:500;">' + esc(s.name) + '</span><span class="ct">' + c + '</span></div>' +
+          '<div class="track"><div class="fill" style="width:' + (c / max * 100) + '%;background:' + s.bg + '"></div></div></li>';
       }).join('');
 
-      html += '<article class="panel card ' + acct + '">' +
-        '<div class="card-top">' +
-          '<div><div class="card-name">' + ACC[acct].name + '</div><div class="split">피드 ' + feedCount + ' · 릴스 ' + reelCount + '</div></div>' +
-          '<div class="total">' + acctPosts.length + '<small>건</small></div>' +
-        '</div>' +
-        '<ul class="bars">' + bars + '</ul>' +
-      '</article>';
+      html += '<article class="panel card"><div class="card-top"><div><div class="card-name">' + info.name + '</div>' +
+        '<div class="split">피드 ' + feedCount + ' · 릴스 ' + reelCount + '</div></div>' +
+        '<div class="total">' + acctPosts.length + '<small>건</small></div></div><ul class="bars">' + bars + '</ul></article>';
     });
     $('cards').innerHTML = html;
   }
@@ -394,8 +432,7 @@ var EXTRA_SERIES_STYLE = {
     if (state.view !== 'cal') { $('cal').innerHTML = ''; return; }
     var y = state.cy, m = state.cm, accts = visibleAccts(), by = {};
     state.posts.forEach(function (p) {
-      var s = (p.series || '').trim().toLowerCase();
-      if (accts.indexOf(p.account) > -1 && s !== 'mma') {
+      if (accts.indexOf(p.account) > -1 && (p.series || '').toLowerCase() !== 'mma') {
         (by[p.date] = by[p.date] || []).push(p);
       }
     });
@@ -407,10 +444,7 @@ var EXTRA_SERIES_STYLE = {
 
     for (var i = 0; i < total; i++) {
       var day = i - first + 1;
-      if (day < 1 || day > dim) {
-        cells += '<div class="cc out" aria-hidden="true"></div>';
-        continue;
-      }
+      if (day < 1 || day > dim) { cells += '<div class="cc out"></div>'; continue; }
       var ds = key + '-' + pad(day);
       var list = (by[ds] || []).sort(comparePosts);
       count += list.length;
@@ -420,158 +454,89 @@ var EXTRA_SERIES_STYLE = {
         var label = (p.artist ? p.artist : p.series) || (p.kind === 'reel' ? '릴스' : '피드');
         return '<span class="ev" style="background:' + style.bg + ';color:' + style.color + '">' + esc(label) + '</span>';
       }).join('');
-
       if (list.length > 3) evs += '<span class="more">+' + (list.length - 3) + '건</span>';
 
       cells += '<button type="button" class="cc' + (ds === today ? ' today' : '') + (ds === state.selDay ? ' sel' : '') + '" data-d="' + ds + '">' +
         '<span class="dn">' + day + '</span><div class="evs">' + evs + '</div></button>';
     }
 
-    $('cal').innerHTML =
-      '<div class="cal-nav">' +
-        '<div class="cal-title"><strong>' + y + '년 ' + (m + 1) + '월</strong><small>' + count + '건 발행</small></div>' +
-        '<button type="button" class="ghost" data-nav="prev">‹</button>' +
-        '<button type="button" class="ghost" data-nav="today">오늘</button>' +
-        '<button type="button" class="ghost" data-nav="next">›</button>' +
-      '</div>' +
-      '<div class="cal-wk">' + WD.map(function(w){ return '<span>' + w + '</span>'; }).join('') + '</div>' +
-      '<div class="cal-grid">' + cells + '</div>';
+    $('cal').innerHTML = '<div class="cal-nav"><div class="cal-title"><strong>' + y + '년 ' + (m + 1) + '월</strong><small>' + count + '건 발행</small></div>' +
+      '<button type="button" class="ghost" data-nav="prev">‹</button><button type="button" class="ghost" data-nav="today">오늘</button><button type="button" class="ghost" data-nav="next">›</button></div>' +
+      '<div class="cal-wk">' + WD.map(function(w){ return '<span>' + w + '</span>'; }).join('') + '</div><div class="cal-grid">' + cells + '</div>';
   }
 
   function rowHtml(p) {
+    var info = PLATFORMS[p.account] || { short: p.account };
     var style = getSeriesStyle(p.account, p.series);
     var link = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">인스타 열기 ↗</a>' : '';
-    return '<li class="row">' +
-      '<span class="chip ' + p.account + '">' + ACC[p.account].short + '</span>' +
-      '<div class="rmain">' +
-        '<div class="rtop">' +
-          '<span class="kind ' + p.kind + '">' + (p.kind === 'reel' ? '릴스' : '피드') + '</span>' +
-          '<span class="ser-tag" style="background:' + style.bg + ';color:' + style.color + '">' + esc(p.series || '기타') + '</span>' +
-          (p.artist ? '<span class="art">' + esc(p.artist) + '</span>' : '') +
-          '<span class="split" style="font-family:var(--font-mono);">' + p.date + '</span>' +
-        '</div>' +
-        (p.memo ? '<p class="memo">' + esc(p.memo) + '</p>' : '') +
-      '</div>' +
-      '<div class="ract">' + link + '</div>' +
-    '</li>';
+    return '<li class="row"><span class="chip ' + p.account + '">' + info.short + '</span><div class="rmain"><div class="rtop">' +
+      '<span class="kind ' + p.kind + '">' + (p.kind === 'reel' ? '릴스' : '피드') + '</span>' +
+      '<span class="ser-tag" style="background:' + style.bg + ';color:' + style.color + '">' + esc(p.series || '기타') + '</span>' +
+      (p.artist ? '<span class="art">' + esc(p.artist) + '</span>' : '') +
+      '<span class="split" style="font-family:var(--font-mono);">' + p.date + '</span></div>' +
+      (p.memo ? '<p class="memo">' + esc(p.memo) + '</p>' : '') + '</div><div class="ract">' + link + '</div></li>';
   }
 
   function renderLog() {
-    if (!state.loaded) {
-      $('log').innerHTML = '<div class="empty">데이터를 동기화하는 중…</div>';
-      return;
-    }
+    if (!state.loaded) { $('log').innerHTML = '<div class="empty">데이터를 동기화하는 중…</div>'; return; }
+    var posts = (state.view === 'cal')
+      ? state.posts.filter(function (p) { return p.date === state.selDay && visibleAccts().indexOf(p.account) > -1; }).sort(comparePosts)
+      : getFilteredPosts();
 
-    if (state.view === 'cal') {
-      var d = state.selDay;
-      var posts = state.posts.filter(function (p) {
-        return p.date === d && visibleAccts().indexOf(p.account) > -1;
-      }).sort(comparePosts);
-
-      $('log-title').textContent = d + ' (' + WD[new Date(d).getDay()] + ')';
-      $('log-count').textContent = posts.length + '건';
-
-      if (!posts.length) {
-        $('log').innerHTML = '<div class="empty">해당 날짜에 수집된 게시물이 없습니다.</div>';
-        return;
-      }
-      $('log').innerHTML = '<ul class="rows">' + posts.map(rowHtml).join('') + '</ul>';
-    } else {
-      $('log-title').textContent = '기간 내 전체 목록';
-      var posts = getFilteredPosts();
-      $('log-count').textContent = posts.length + '건';
-
-      if (!posts.length) {
-        $('log').innerHTML = '<div class="empty">조건에 해당하는 게시물이 없습니다.</div>';
-        return;
-      }
-      $('log').innerHTML = '<ul class="rows">' + posts.map(rowHtml).join('') + '</ul>';
-    }
+    $('log-title').textContent = (state.view === 'cal') ? (state.selDay + ' (' + WD[new Date(state.selDay).getDay()] + ')') : '기간 내 전체 목록';
+    $('log-count').textContent = posts.length + '건';
+    $('log').innerHTML = posts.length ? ('<ul class="rows">' + posts.map(rowHtml).join('') + '</ul>') : '<div class="empty">표시할 게시물이 없습니다.</div>';
   }
 
-  function renderAll() {
-    renderCards();
-    renderCal();
-    renderLog();
-  }
+  function renderAll() { renderCards(); renderCal(); renderLog(); }
+  function setPressed(c, v) { c.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); }); }
 
-  function setPressed(container, val) {
-    container.querySelectorAll('button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === val));
-    });
-  }
+  initPlatformUI();
+  renderAll();
 
-  // Toolbar Events
   $('seg-view').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    state.view = b.getAttribute('data-v');
-    setPressed($('seg-view'), state.view);
-    $('seg-period').hidden = (state.view === 'cal');
-    renderAll();
+    state.view = b.getAttribute('data-v'); setPressed($('seg-view'), state.view);
+    $('seg-period').hidden = (state.view === 'cal'); renderAll();
   });
-
   $('seg-acct').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    state.acct = b.getAttribute('data-v');
-    setPressed($('seg-acct'), state.acct);
-    renderAll();
+    state.acct = b.getAttribute('data-v'); setPressed($('seg-acct'), state.acct); renderAll();
   });
-
   $('seg-period').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    state.period = b.getAttribute('data-v');
-    setPressed($('seg-period'), state.period);
-    renderAll();
+    state.period = b.getAttribute('data-v'); setPressed($('seg-period'), state.period); renderAll();
   });
-
   $('cal').addEventListener('click', function (e) {
     var n = e.target.closest('button[data-nav]');
     if (n) {
       var dir = n.getAttribute('data-nav');
-      if (dir === 'today') {
-        var t = new Date(); state.cy = t.getFullYear(); state.cm = t.getMonth(); state.selDay = todayStr();
-      } else {
-        var d = new Date(state.cy, state.cm + (dir === 'prev' ? -1 : 1), 1);
-        state.cy = d.getFullYear(); state.cm = d.getMonth(); state.selDay = ymd(d);
-      }
-      renderAll();
-      return;
+      if (dir === 'today') { var t = new Date(); state.cy = t.getFullYear(); state.cm = t.getMonth(); state.selDay = todayStr(); }
+      else { var d = new Date(state.cy, state.cm + (dir === 'prev' ? -1 : 1), 1); state.cy = d.getFullYear(); state.cm = d.getMonth(); state.selDay = ymd(d); }
+      renderAll(); return;
     }
     var c = e.target.closest('button[data-d]');
-    if (c) {
-      state.selDay = c.getAttribute('data-d');
-      renderCal();
-      renderLog();
-    }
+    if (c) { state.selDay = c.getAttribute('data-d'); renderCal(); renderLog(); }
   });
-
   $('btn-export').addEventListener('click', function () {
     var posts = getFilteredPosts();
     if (!posts.length) return alert('내보낼 데이터가 없습니다.');
-    var rows = [['게시일', '계정', '유형', '시리즈', '아티스트', 'URL', '메모']].concat(posts.map(function(p){
-      return [p.date, ACC[p.account].name, p.kind, p.series || '기타', p.artist || '', p.url || '', p.memo || ''];
+    var rows = [['게시일', '계정', '유형', '시리즈', '아티스트', 'URL', '원본내용']].concat(posts.map(function(p){
+      return [p.date, (PLATFORMS[p.account] || {}).name || p.account, p.kind, p.series, p.artist, p.url, p.rawText || p.memo];
     }));
     var csv = '\uFEFF' + rows.map(function(r){ return r.map(function(v){ return '"' + String(v||'').replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
-    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
     a.download = 'instagram_archive_' + todayStr() + '.csv'; a.click();
   });
 
-  // 초기 렌더링 (데이터 수신 전 레이아웃 표시)
-  renderAll();
-
-  // Firebase 연결 처리
   if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    var db = firebase.firestore();
-    db.collection('posts').orderBy('date', 'desc').limit(2000).onSnapshot(function (snap) {
-      state.posts = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; });
-      state.loaded = true;
-      renderAll();
-    }, function (err) {
-      console.error("Firestore 동기화 오류:", err);
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    firebase.firestore().collection('posts').orderBy('date', 'desc').limit(2000).onSnapshot(function (snap) {
+      state.posts = snap.docs.map(function (d) {
+        var data = d.data() || {};
+        data.id = d.id;
+        return hydratePost(data);
+      });
       state.loaded = true;
       renderAll();
     });
@@ -579,7 +544,6 @@ var EXTRA_SERIES_STYLE = {
     state.loaded = true;
     renderAll();
   }
-
 })();
 </script>
 </body>
