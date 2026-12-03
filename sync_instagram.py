@@ -9,7 +9,7 @@ from firebase_admin import credentials, firestore
 ACCOUNTS = {
     "genie_music": "genie",
     "melon_music": "melon",
-    "flo_official": "flo",
+    "flo.music.official": "flo",
 }
 
 # Firebase 초기화 (daily_sync.yml의 시크릿 변수명과 일치시킴)
