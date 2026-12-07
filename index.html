@@ -20,12 +20,12 @@
   --muted: #5e6878;
   --line: #e2e5eb;
   --soft: #edf0f5;
-  --genie: #1062de;
-  --genie-bg: #e5effd;
-  --melon: #0aa849;
-  --melon-bg: #e1f7e9;
-  --flo: #3f3fff;
-  --flo-bg: #ececff;
+  --genie: #0096FF;
+  --genie-bg: #e0f2ff;
+  --melon: #04E632;
+  --melon-bg: #e2fce7;
+  --flo: #3F3FF7;
+  --flo-bg: #ececfe;
   --font-body: 'IBM Plex Sans KR', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 }
@@ -37,12 +37,12 @@
     --muted: #9aa3b0;
     --line: #272d38;
     --soft: #202632;
-    --genie: #5f9eff;
-    --genie-bg: #132749;
-    --melon: #40d67c;
-    --melon-bg: #0f331e;
-    --flo: #8585ff;
-    --flo-bg: #1c1c4d;
+    --genie: #4db5ff;
+    --genie-bg: #0f2c47;
+    --melon: #2ef256;
+    --melon-bg: #0c3615;
+    --flo: #7878ff;
+    --flo-bg: #1d1d4f;
     color-scheme: dark;
   }
 }
@@ -106,9 +106,13 @@ h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
 .row { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--soft); align-items: flex-start; }
 .row:last-child { border-bottom: 0; }
 .chip { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; flex: none; }
-.chip.genie { background: var(--genie-bg); color: var(--genie); }
-.chip.melon { background: var(--melon-bg); color: var(--melon); }
+.chip.genie { background: var(--genie-bg); color: #0066b3; }
+.chip.melon { background: var(--melon-bg); color: #028a1d; }
 .chip.flo { background: var(--flo-bg); color: var(--flo); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chip.genie { color: #5ec2ff; }
+  :root:not([data-theme="light"]) .chip.melon { color: #3df563; }
+}
 .rmain { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .rtop { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .kind { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
@@ -176,41 +180,67 @@ var firebaseConfig = {
 };
 
 // ========================================================
-// 2. 플랫폼 및 시리즈 설정 (Flo 포함)
+// 2. 플랫폼 및 브랜드 그라데이션 팔레트 설정
 // ========================================================
 var PLATFORMS = {
-  genie: { name: '지니뮤직', short: '지니', handle: 'genie_music', color: '#1062de' },
-  melon: { name: '멜론', short: '멜론', handle: 'melon_music', color: '#0aa849' },
-  flo:   { name: '플로(FLO)', short: '플로', handle: 'flo_official', color: '#3f3fff' }
+  genie: { name: '지니뮤직', short: '지니', handle: 'genie_music', color: '#0096FF' },
+  melon: { name: '멜론', short: '멜론', handle: 'melon_music', color: '#04E632' },
+  flo:   { name: '플로(FLO)', short: '플로', handle: 'flo_official', color: '#3F3FF7' }
 };
 
 var PRIORITY_ORDER = [
-  '오프라인', '지니인사이드, 옥외광고', '스포트라이트', '하이라이징',
-  '지니인사이드', '뮤직웨이브', '스트림파티', '러닝', 'Data Lab',
-  'Global-K Chart', '아뭘듣', 'MMA', '기타'
+  '오프라인',
+  '지니인사이드, 옥외광고',
+  '언박싱',
+  '스포트라이트',
+  '하이라이징',
+  '지니인사이드',
+  '리액션셀피',
+  '댄윗플',
+  '싱윗플',
+  '나우플레잉',
+  '뮤직웨이브',
+  '스트림파티',
+  '플로집',
+  'Data Lab',
+  '응원하기',
+  '러닝',
+  'Global-K Chart',
+  '아뭘듣',
+  '지니에 왔지니',
+  'MMA',
+  '기타'
 ];
 
+// 각 플랫폼 메인 컬러(#04E632, #0096FF, #3F3FF7)에서 우선순위 순으로 연해지는 그라데이션
 var SERIES_MAP = {
   melon: [
-    { name: '스포트라이트', bg: '#09cc1d', color: '#ffffff' },
-    { name: '하이라이징', bg: '#a0fb64', color: '#166534' },
-    { name: '뮤직웨이브', bg: '#facd5a', color: '#78350f' },
-    { name: 'Data Lab', bg: '#fb92e9', color: '#831843' },
-    { name: 'Global-K Chart', bg: '#feecae', color: '#713f12' },
-    { name: '아뭘듣', bg: '#b3813b', color: '#ffffff' },
-    { name: '오프라인', bg: '#ed5858', color: '#ffffff' },
-    { name: '기타', bg: '#f1f5f9', color: '#475569' }
+    { name: '오프라인',       bg: '#04E632', color: '#03380d' },
+    { name: '스포트라이트',   bg: '#2ceb53', color: '#03380d' },
+    { name: '하이라이징',     bg: '#55f074', color: '#044a12' },
+    { name: '뮤직웨이브',     bg: '#7ef496', color: '#055c17' },
+    { name: 'Data Lab',       bg: '#a6f8b7', color: '#066e1b' },
+    { name: 'Global-K Chart', bg: '#c9fbd3', color: '#087f20' },
+    { name: '아뭘듣',         bg: '#e5fdea', color: '#0a9125' },
+    { name: '기타',           bg: '#f1f5f9', color: '#475569' }
   ],
   genie: [
-    { name: '스트림파티', bg: '#94edf8', color: '#0e7490' },
-    { name: '지니인사이드', bg: '#4e87f7', color: '#ffffff' },
-    { name: '지니인사이드, 옥외광고', bg: '#2812b4', color: '#ffffff' },
-    { name: '지니에 왔지니', bg: '#c28fef', color: '#4a044e' },
-    { name: '러닝', bg: '#fdce8f', color: '#9a3412' },
-    { name: '기타', bg: '#f1f5f9', color: '#475569' }
+    { name: '지니인사이드, 옥외광고', bg: '#0096FF', color: '#ffffff' },
+    { name: '지니인사이드',           bg: '#33abff', color: '#ffffff' },
+    { name: '스트림파티',             bg: '#66c0ff', color: '#00355c' },
+    { name: '러닝',                   bg: '#99d5ff', color: '#00477a' },
+    { name: '지니에 왔지니',          bg: '#cceaff', color: '#005899' },
+    { name: '기타',                   bg: '#f1f5f9', color: '#475569' }
   ],
   flo: [
-    { name: '기타', bg: '#f1f5f9', color: '#475569' }
+    { name: '언박싱',     bg: '#3F3FF7', color: '#ffffff' },
+    { name: '리액션셀피', bg: '#5c5cf8', color: '#ffffff' },
+    { name: '댄윗플',     bg: '#7979f9', color: '#ffffff' },
+    { name: '싱윗플',     bg: '#9696fb', color: '#14145c' },
+    { name: '나우플레잉', bg: '#b2b2fc', color: '#191970' },
+    { name: '플로집',     bg: '#cfcffd', color: '#1f1f85' },
+    { name: '응원하기',   bg: '#ebebfe', color: '#2828a8' },
+    { name: '기타',       bg: '#f1f5f9', color: '#475569' }
   ]
 };
 
@@ -248,8 +278,28 @@ function classifySeries(acct, rawText) {
     return '기타';
   }
 
-  // FLO 분류 규칙은 추후 시리즈 확정 시 여기에 추가
   if (acct === 'flo') {
+    if (noSpace.includes('artistunboxing') || noSpace.includes('아티스트언박싱') || noSpace.includes('플로아박') || norm.includes('언박싱')) {
+      return '언박싱';
+    }
+    if (noSpace.includes('댄윗플') || noSpace.includes('dancewith#flo') || noSpace.includes('dancewithflo')) {
+      return '댄윗플';
+    }
+    if (noSpace.includes('싱윗플') || noSpace.includes('singwith#flo') || noSpace.includes('singwithflo')) {
+      return '싱윗플';
+    }
+    if (noSpace.includes('나우플레잉') || noSpace.includes('now_playing') || noSpace.includes('nowplaying')) {
+      return '나우플레잉';
+    }
+    if (noSpace.includes('리액션셀피') || noSpace.includes('reaction_selfie') || noSpace.includes('reactionselfie')) {
+      return '리액션셀피';
+    }
+    if (noSpace.includes('#응원하기')) {
+      return '응원하기';
+    }
+    if (noSpace.includes('#flozip') || noSpace.includes('#flo_zip') || noSpace.includes('#플로집') || noSpace.includes('플로집')) {
+      return '플로집';
+    }
     return '기타';
   }
 
@@ -264,8 +314,19 @@ function extractArtist(rawText) {
     '신보', '컴백', '발매', '이벤트', '독점', '안내', '공지', '지니뮤직', '멜론',
     'geniemusic', 'melon', '릴스', '음악추천', 'kpop', '플리', '스트림파티',
     '지니인사이드', '스포트라이트', '하이라이징', '뮤직웨이브', '아뭘듣',
-    'datalab', 'mma', 'mma2026', 'inside', 'only', 'with', 'flo', '플로'
+    'datalab', 'mma', 'mma2026', 'inside', 'only', 'with', 'flo', '플로',
+    '나우플레잉', 'now_playing', '댄윗플', '싱윗플', '리액션셀피', 'reaction_selfie',
+    'artistunboxing', '아티스트언박싱', '플로아박', '응원하기', 'flozip', '플로집'
   ]);
+
+  // 0. "아티스트명 (@계정명)" 패턴 (FLO, 지니 공통 공식 포맷 최우선 추출)
+  var mHandle = normText.match(/(?:^|\n|['"’]\s*(?:를|을)?\s*처음\s*들은\s*)([A-Za-z0-9가-힣\s&._-]+?)\s*\(@[A-Za-z0-9._]+\)/);
+  if (mHandle) {
+    var candHandle = mHandle[1].trim();
+    if (candHandle && candHandle.length <= 30 && !ignoreTerms.has(candHandle.toLowerCase())) {
+      return candHandle;
+    }
+  }
 
   // 1. 첫머리 해시태그 (#RESCENE 의 4번째 미니 앨범...)
   var mHead = normText.match(/^\s*#([A-Za-z0-9가-힣_]+)/);
@@ -297,13 +358,13 @@ function extractArtist(rawText) {
 }
 
 function hydratePost(docData) {
-  var acct = (docData.account || '').toLowerCase(); // "Flo" 등 대소문자 정규화
+  var acct = (docData.account || '').toLowerCase();
   var hasRaw = Boolean(docData.rawText);
   var raw = docData.rawText || docData.memo || "";
 
-  // 11/20 이후 rawText가 있는 신버전 데이터는 실시간 분류, 11/19 이전 구버전은 기존 필드 유지
   var series = hasRaw ? classifySeries(acct, raw) : (docData.series || '기타');
-  var artist = hasRaw ? extractArtist(raw) : (docData.artist || '');
+  var skipArtistSeries = (series === '응원하기' || series === '플로집');
+  var artist = skipArtistSeries ? '' : (hasRaw ? extractArtist(raw) : (docData.artist || ''));
   var memo = hasRaw ? raw.replace(/\s+/g, ' ').trim().slice(0, 140) : (docData.memo || '');
 
   return Object.assign({}, docData, {
