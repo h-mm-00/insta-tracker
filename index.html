@@ -190,6 +190,7 @@ var PLATFORMS = {
 
 var PRIORITY_ORDER = [
   '오프라인',
+  '옥외광고',
   '지니인사이드, 옥외광고',
   '언박싱',
   '스포트라이트',
@@ -206,7 +207,6 @@ var PRIORITY_ORDER = [
   '응원하기',
   '러닝',
   'Global-K Chart',
-  '아뭘듣',
   '지니에 왔지니',
   'MMA',
   '기타'
@@ -216,12 +216,12 @@ var PRIORITY_ORDER = [
 var SERIES_MAP = {
   melon: [
     { name: '오프라인',       bg: '#04E632', color: '#03380d' },
-    { name: '스포트라이트',   bg: '#2ceb53', color: '#03380d' },
+    { name: '옥외광고',       bg: '#2ceb53', color: '#03380d' },
+    { name: '스포트라이트',   bg: '#55f074', color: '#044a12' },
     { name: '하이라이징',     bg: '#55f074', color: '#044a12' },
     { name: '뮤직웨이브',     bg: '#7ef496', color: '#055c17' },
     { name: 'Data Lab',       bg: '#a6f8b7', color: '#066e1b' },
-    { name: 'Global-K Chart', bg: '#c9fbd3', color: '#087f20' },
-    { name: '아뭘듣',         bg: '#e5fdea', color: '#0a9125' },
+    { name: 'Global-K Chart', bg: '#a6f8b7', color: '#066e1b' },
     { name: '기타',           bg: '#f1f5f9', color: '#475569' }
   ],
   genie: [
@@ -238,7 +238,7 @@ var SERIES_MAP = {
     { name: '댄윗플',     bg: '#5c5cf8', color: '#ffffff' },
     { name: '싱윗플',     bg: '#5c5cf8', color: '#ffffff' },
     { name: '나우플레잉', bg: '#5c5cf8', color: '#ffffff' },
-    { name: '플로집',     bg: '#A5FF9F', color: '#000DE3' },
+    { name: '플로집',     bg: '#cfcffd', color: '#5c5cf8' },
     { name: '응원하기',   bg: '#7979f9', color: '#ffffff' },
     { name: '기타',       bg: '#f1f5f9', color: '#475569' }
   ]
@@ -252,103 +252,189 @@ function normalizeText(text) {
   return text.normalize('NFKD').normalize('NFC').toLowerCase();
 }
 
-function classifySeries(acct, rawText) {
+function classifySeriesInfo(acct, rawText) {
   var norm = normalizeText(rawText);
   var noSpace = norm.replace(/\s+/g, '');
 
   if (acct === 'genie') {
-    if (noSpace.includes('스트림파티') || noSpace.includes('streamparty')) return '스트림파티';
-    if (norm.includes('inside') || norm.includes('인사이드')) {
-      return norm.includes('만나보세요') ? '지니인사이드, 옥외광고' : '지니인사이드';
+    var hasStreamParty = noSpace.includes('스트림파티') || noSpace.includes('streamparty');
+    var hasWatGenie = rawText.includes('#지니에_왔지니') || noSpace.includes('지니에왔지니');
+
+    if (hasStreamParty && hasWatGenie) {
+      return { series: '스트림파티', extraSeries: ['지니에 왔지니'] };
     }
-    if (rawText.includes('#지니에_왔지니') || noSpace.includes('지니에왔지니')) return '지니에 왔지니';
-    if (rawText.includes('#러닝') || norm.includes('뮤직런')) return '러닝';
-    return '기타';
+    if (hasStreamParty) {
+      return { series: '스트림파티', extraSeries: [] };
+    }
+    if (noSpace.includes('inside_by_genie') || /\[inside\s*:/.test(norm) || norm.includes('inside') || norm.includes('인사이드')) {
+      var isOutdoor = norm.includes('동대문') || norm.includes('광화문') || norm.includes('만나보세요');
+      return { series: isOutdoor ? '지니인사이드, 옥외광고' : '지니인사이드', extraSeries: [] };
+    }
+    if (hasWatGenie) {
+      return { series: '지니에 왔지니', extraSeries: [] };
+    }
+    if (rawText.includes('#러닝') || norm.includes('뮤직런')) {
+      return { series: '러닝', extraSeries: [] };
+    }
+    return { series: '기타', extraSeries: [] };
   }
 
   if (acct === 'melon') {
-    if (norm.includes('#mma') || noSpace.includes('mma2026')) return 'MMA';
-    if (norm.includes('스포트라이트') || norm.includes('spotlight')) return '스포트라이트';
-    if (norm.includes('하이라이징') || norm.includes('hi-rising')) return '하이라이징';
-    if (noSpace.includes('datalab')) return 'Data Lab';
-    if (norm.includes('global-k') || noSpace.includes('globalkchart')) return 'Global-K Chart';
-    if (norm.includes('뮤직웨이브') || noSpace.includes('musicwave')) return '뮤직웨이브';
-    if (norm.includes('아뭘듣')) return '아뭘듣';
-    if (noSpace.includes('stage99') || norm.includes('the sound')) return '오프라인';
-    return '기타';
+    if (norm.includes('#mma') || noSpace.includes('mma2026')) return { series: 'MMA', extraSeries: [] };
+
+    // 스포트라이트 판별 + '스토리 확인' 문구 포함 시 옥외광고 & 스포트라이트 동시 분류
+    if (norm.includes('스포트라이트') || norm.includes('spotlight')) {
+      if (norm.includes('스토리 확인') || noSpace.includes('스토리확인')) {
+        return { series: '옥외광고', extraSeries: ['스포트라이트'] };
+      }
+      return { series: '스포트라이트', extraSeries: [] };
+    }
+
+    if (norm.includes('하이라이징') || norm.includes('hi-rising')) return { series: '하이라이징', extraSeries: [] };
+    if (noSpace.includes('datalab')) return { series: 'Data Lab', extraSeries: [] };
+    if (norm.includes('global-k') || noSpace.includes('globalkchart')) return { series: 'Global-K Chart', extraSeries: [] };
+    if (norm.includes('뮤직웨이브') || noSpace.includes('musicwave')) return { series: '뮤직웨이브', extraSeries: [] };
+    if (noSpace.includes('stage99') || norm.includes('the sound')) return { series: '오프라인', extraSeries: [] };
+    return { series: '기타', extraSeries: [] };
   }
 
   if (acct === 'flo') {
     if (noSpace.includes('artistunboxing') || noSpace.includes('아티스트언박싱') || noSpace.includes('플로아박') || norm.includes('언박싱')) {
-      return '언박싱';
+      return { series: '언박싱', extraSeries: [] };
     }
     if (noSpace.includes('댄윗플') || noSpace.includes('dancewith#flo') || noSpace.includes('dancewithflo')) {
-      return '댄윗플';
+      return { series: '댄윗플', extraSeries: [] };
     }
     if (noSpace.includes('싱윗플') || noSpace.includes('singwith#flo') || noSpace.includes('singwithflo')) {
-      return '싱윗플';
+      return { series: '싱윗플', extraSeries: [] };
     }
     if (noSpace.includes('나우플레잉') || noSpace.includes('now_playing') || noSpace.includes('nowplaying')) {
-      return '나우플레잉';
+      return { series: '나우플레잉', extraSeries: [] };
     }
     if (noSpace.includes('리액션셀피') || noSpace.includes('reaction_selfie') || noSpace.includes('reactionselfie')) {
-      return '리액션셀피';
+      return { series: '리액션셀피', extraSeries: [] };
     }
     if (noSpace.includes('#응원하기')) {
-      return '응원하기';
+      return { series: '응원하기', extraSeries: [] };
     }
     if (noSpace.includes('#flozip') || noSpace.includes('#flo_zip') || noSpace.includes('#플로집') || noSpace.includes('플로집')) {
-      return '플로집';
+      return { series: '플로집', extraSeries: [] };
     }
-    return '기타';
+    return { series: '기타', extraSeries: [] };
   }
 
-  return '기타';
+  return { series: '기타', extraSeries: [] };
 }
 
 function extractArtist(rawText) {
   if (!rawText) return "";
   var normText = rawText.normalize('NFKD').normalize('NFC');
+
   var ignoreTerms = new Set([
     'single', 'album', 'mini album', 'ep', '정규', '싱글', '미니앨범', 'ost',
     '신보', '컴백', '발매', '이벤트', '독점', '안내', '공지', '지니뮤직', '멜론',
     'geniemusic', 'melon', '릴스', '음악추천', 'kpop', '플리', '스트림파티',
-    '지니인사이드', '스포트라이트', '하이라이징', '뮤직웨이브', '아뭘듣',
-    'datalab', 'mma', 'mma2026', 'inside', 'only', 'with', 'flo', '플로',
+    '지니인사이드', '스포트라이트', 'spotlight', '하이라이징', '뮤직웨이브', '아뭘듣',
+    'datalab', 'mma', 'mma2026', 'inside', 'inside_by_genie', 'only', 'with', 'flo', '플로',
     '나우플레잉', 'now_playing', '댄윗플', '싱윗플', '리액션셀피', 'reaction_selfie',
-    'artistunboxing', '아티스트언박싱', '플로아박', '응원하기', 'flozip', '플로집'
+    'artistunboxing', '아티스트언박싱', '플로아박', '응원하기', 'flozip', '플로집', 'genie',
+    '지니에_왔지니', '지니에왔지니', '옥외광고', '오프라인'
   ]);
 
-  // 0. "아티스트명 (@계정명)" 패턴 (FLO, 지니 공통 공식 포맷 최우선 추출)
-  var mHandle = normText.match(/(?:^|\n|['"’]\s*(?:를|을)?\s*처음\s*들은\s*)([A-Za-z0-9가-힣\s&._-]+?)\s*\(@[A-Za-z0-9._]+\)/);
+  function cleanArtistName(name) {
+    return name
+      .replace(/@[A-Za-z0-9._]+/g, '')          // @계정명 제거
+      .replace(/\s*\([^)]+\)\s*/g, ' ')         // 괄호 영문/한글 부기 제거
+      .replace(/[^\w가-힣\s&._-]/g, '')         // 이모지 및 특수기호 제거
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // 0. "STAGE 99 X 아티스트명" 패턴 최우선 추출 (예: 멜론 STAGE 99 X RESCENE (리센느)💚 -> RESCENE)
+  var mStage99 = normText.match(/stage\s*99\s*[x×]\s*([^\n]+)/i);
+  if (mStage99) {
+    var candStage = cleanArtistName(mStage99[1]);
+    if (candStage && candStage.length <= 35 && !ignoreTerms.has(candStage.toLowerCase())) {
+      return candStage;
+    }
+  }
+
+  // 1. "Artist : 아티스트명" 명시 라인
+  var mExplicitArtist = normText.match(/artist\s*:\s*([^\n]+)/i);
+  if (mExplicitArtist) {
+    var candExplicit = cleanArtistName(mExplicitArtist[1]);
+    if (candExplicit && candExplicit.length <= 35 && !ignoreTerms.has(candExplicit.toLowerCase())) {
+      return candExplicit;
+    }
+  }
+
+  // 2. "#아티스트 가/이 #지니에_왔지니" 패턴
+  var mWatGenie = normText.match(/#([A-Za-z0-9가-힣_-]+)\s*(?:가|이)\s*#지니에_?왔지니/);
+  if (mWatGenie && !ignoreTerms.has(mWatGenie[1].toLowerCase())) {
+    return mWatGenie[1];
+  }
+
+  // 3. "ONLY ON genie ✨ 아티스트명" 패턴
+  var mOnlyOn = normText.match(/only\s*on\s*genie\s*[^\w가-힣#]*\s*([^\n]+)/i);
+  if (mOnlyOn) {
+    var candOnly = cleanArtistName(mOnlyOn[1]);
+    if (candOnly && candOnly.length <= 30 && !ignoreTerms.has(candOnly.toLowerCase())) {
+      return candOnly;
+    }
+  }
+
+  // 4. 본문 내 "아티스트명(의) 미니/정규/첫/새/The ... 앨범/발매" 문형
+  var mAlbumSentence = normText.match(/(?:^|\n)#?([A-Za-z0-9가-힣\s&._-]+?)(?:의)?\s+(?:the|새|첫|신곡|신보|미니|정규|\d+(?:번째|집))/i);
+  if (mAlbumSentence) {
+    var candAlbum = cleanArtistName(mAlbumSentence[1]);
+    if (candAlbum && candAlbum.length <= 30 && !ignoreTerms.has(candAlbum.toLowerCase())) {
+      return candAlbum;
+    }
+  }
+
+  // 5. 문장 첫머리 "#아티스트 | ..." 또는 "#아티스트 에게/의/와/과" 패턴
+  var mHead = normText.match(/^\s*#([A-Za-z0-9가-힣_-]+)(?:\s*(?:\||에게|의|와|과))?/);
+  if (mHead) {
+    var headTag = mHead[1];
+    if (!ignoreTerms.has(headTag.toLowerCase())) {
+      var hyphenForm = headTag.replace(/_/g, '-');
+      if (headTag.includes('_') && normText.includes(hyphenForm)) {
+        return hyphenForm;
+      }
+      return headTag;
+    }
+  }
+
+  // 6. "[INSIDE : 아티스트명]" 대괄호 패턴
+  var mInsideBracket = normText.match(/\[inside\s*:\s*([^\]]+)\]/i);
+  if (mInsideBracket) {
+    var candBracket = cleanArtistName(mInsideBracket[1]);
+    if (candBracket && candBracket.length <= 30 && !ignoreTerms.has(candBracket.toLowerCase())) {
+      return candBracket;
+    }
+  }
+
+  // 7. "아티스트명 (@계정명)" 패턴
+  var mHandle = normText.match(/(?:^|\n|['"’]\s*(?:를|을)?\s*처음\s*들은\s*|공개된\s+)([A-Za-z0-9가-힣\s&._-]+?)\s*\(@[A-Za-z0-9._]+\)/);
   if (mHandle) {
-    var candHandle = mHandle[1].trim();
+    var candHandle = cleanArtistName(mHandle[1]);
     if (candHandle && candHandle.length <= 30 && !ignoreTerms.has(candHandle.toLowerCase())) {
       return candHandle;
     }
   }
 
-  // 1. 첫머리 해시태그 (#RESCENE 의 4번째 미니 앨범...)
-  var mHead = normText.match(/^\s*#([A-Za-z0-9가-힣_]+)/);
-  if (mHead && !ignoreTerms.has(mHead[1].toLowerCase())) return mHead[1];
-
-  // 2. "~의 (숫자/새/첫/독점) 앨범" 패턴
-  var mPoss = normText.match(/#?([A-Za-z0-9가-힣\s&_]+?)\s*의\s+(?:the|새|첫|신곡|신보|\d|독점|미니|정규)/i);
-  if (mPoss) {
-    var cand = mPoss[1].trim();
-    if (cand.length <= 30 && !ignoreTerms.has(cand.toLowerCase())) return cand;
-  }
-
-  // 3. "with 아티스트" 패턴
-  var mWith = normText.match(/\bwith\s+([A-Za-z0-9가-힣]+)/i);
+  // 8. "with 아티스트" 패턴
+  var mWith = normText.match(/\bwith\s+([A-Za-z0-9가-힣-]+)/i);
   if (mWith && !ignoreTerms.has(mWith[1].toLowerCase())) return mWith[1];
 
-  // 4. 해시태그 탐색
-  var tags = normText.matchAll(/#([가-힣a-zA-Z0-9_]+)/g);
+  // 9. 하단 해시태그 탐색
+  var tags = normText.matchAll(/#([가-힣a-zA-Z0-9_-]+)/g);
   for (var match of tags) {
     var tag = match[1];
     var tLow = tag.toLowerCase();
-    if (tLow.startsWith('inside_')) return tag.slice(7);
+    if (tLow.startsWith('inside_') && tLow !== 'inside_by_genie') {
+      return tag.slice(7);
+    }
     if (!ignoreTerms.has(tLow) && !tLow.includes('inside') && !tLow.includes('genie') && !tLow.includes('melon') && !tLow.includes('flo')) {
       return tag;
     }
@@ -362,7 +448,12 @@ function hydratePost(docData) {
   var hasRaw = Boolean(docData.rawText);
   var raw = docData.rawText || docData.memo || "";
 
-  var series = hasRaw ? classifySeries(acct, raw) : (docData.series || '기타');
+  var classified = hasRaw
+    ? classifySeriesInfo(acct, raw)
+    : { series: (docData.series || '기타'), extraSeries: [] };
+
+  var series = classified.series;
+  var extraSeries = classified.extraSeries;
   var skipArtistSeries = (series === '응원하기' || series === '플로집');
   var artist = skipArtistSeries ? '' : (hasRaw ? extractArtist(raw) : (docData.artist || ''));
   var memo = hasRaw ? raw.replace(/\s+/g, ' ').trim().slice(0, 140) : (docData.memo || '');
@@ -370,6 +461,7 @@ function hydratePost(docData) {
   return Object.assign({}, docData, {
     account: acct,
     series: series,
+    extraSeries: extraSeries,
     artist: artist,
     memo: memo
   });
@@ -530,9 +622,16 @@ function getSeriesPriority(seriesName) {
     var info = PLATFORMS[p.account] || { short: p.account };
     var style = getSeriesStyle(p.account, p.series);
     var link = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">인스타 열기 ↗</a>' : '';
+
+    var extraTags = (p.extraSeries || []).map(function (ex) {
+      var exStyle = getSeriesStyle(p.account, ex);
+      return '<span class="ser-tag" style="background:' + exStyle.bg + ';color:' + exStyle.color + '">' + esc(ex) + '</span>';
+    }).join('');
+
     return '<li class="row"><span class="chip ' + p.account + '">' + info.short + '</span><div class="rmain"><div class="rtop">' +
       '<span class="kind ' + p.kind + '">' + (p.kind === 'reel' ? '릴스' : '피드') + '</span>' +
       '<span class="ser-tag" style="background:' + style.bg + ';color:' + style.color + '">' + esc(p.series || '기타') + '</span>' +
+      extraTags +
       (p.artist ? '<span class="art">' + esc(p.artist) + '</span>' : '') +
       '<span class="split" style="font-family:var(--font-mono);">' + p.date + '</span></div>' +
       (p.memo ? '<p class="memo">' + esc(p.memo) + '</p>' : '') + '</div><div class="ract">' + link + '</div></li>';
@@ -583,7 +682,8 @@ function getSeriesPriority(seriesName) {
     var posts = getFilteredPosts();
     if (!posts.length) return alert('내보낼 데이터가 없습니다.');
     var rows = [['게시일', '계정', '유형', '시리즈', '아티스트', 'URL', '원본내용']].concat(posts.map(function(p){
-      return [p.date, (PLATFORMS[p.account] || {}).name || p.account, p.kind, p.series, p.artist, p.url, p.rawText || p.memo];
+      var seriesCombined = [p.series].concat(p.extraSeries || []).join(', ');
+      return [p.date, (PLATFORMS[p.account] || {}).name || p.account, p.kind, seriesCombined, p.artist, p.url, p.rawText || p.memo];
     }));
     var csv = '\uFEFF' + rows.map(function(r){ return r.map(function(v){ return '"' + String(v||'').replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
