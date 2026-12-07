@@ -383,17 +383,8 @@ function extractArtist(rawText) {
     }
   }
 
-  // 4. 본문 내 "아티스트명(의) 미니/정규/첫/새/The ... 앨범/발매" 문형
-  var mAlbumSentence = normText.match(/(?:^|\n)#?([A-Za-z0-9가-힣\s&._-]+?)(?:의)?\s+(?:the|새|첫|신곡|신보|미니|정규|\d+(?:번째|집))/i);
-  if (mAlbumSentence) {
-    var candAlbum = cleanArtistName(mAlbumSentence[1]);
-    if (candAlbum && candAlbum.length <= 30 && !ignoreTerms.has(candAlbum.toLowerCase())) {
-      return candAlbum;
-    }
-  }
-
-  // 5. 문장 첫머리 "#아티스트 | ..." 또는 "#아티스트 에게/의/와/과" 패턴
-  var mHead = normText.match(/^\s*#([A-Za-z0-9가-힣_-]+)(?:\s*(?:\||에게|의|와|과))?/);
+// 4. 문장 첫머리 "#아티스트 | ..." (구분자 |, l, I 또는 에게/의/와/과 포함) 최우선 추출
+  var mHead = normText.match(/^\s*#([A-Za-z0-9가-힣_-]+)(?:\s*(?:[|lI]|에게|의|와|과))?/);
   if (mHead) {
     var headTag = mHead[1];
     if (!ignoreTerms.has(headTag.toLowerCase())) {
@@ -402,6 +393,16 @@ function extractArtist(rawText) {
         return hyphenForm;
       }
       return headTag;
+    }
+  }
+
+  // 5. 본문 내 "아티스트명(의) 미니/정규/첫/새/The ... 앨범/발매" 문형 ('첫', '새' 등 수식어 오인식 방지)
+  var mAlbumSentence = normText.match(/(?:^|\n)#?([A-Za-z0-9가-힣\s&._-]+?)(?:의)?\s+(?:the|새|첫|신곡|신보|미니|정규|\d+(?:번째|집))/i);
+  if (mAlbumSentence) {
+    var candAlbum = cleanArtistName(mAlbumSentence[1]);
+    var stopWords = new Set(['첫', '새', '신곡', '신보', 'the', '이번', '그의', '그녀의', '이들의']);
+    if (candAlbum && candAlbum.length <= 30 && !ignoreTerms.has(candAlbum.toLowerCase()) && !stopWords.has(candAlbum.toLowerCase())) {
+      return candAlbum;
     }
   }
 
